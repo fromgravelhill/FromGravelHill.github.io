@@ -92,6 +92,7 @@
       <a class="brand" href="/rosebank-gospel-hall-app/">Rosebank Gospel Hall App</a>
       <nav aria-label="Page sections">
         <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#install">Install</a>
         <a href="#verify">Verify</a>
         <a href="#privacy">Privacy</a>
@@ -132,6 +133,54 @@
         <li><strong>New post alerts</strong><span>Optional notification when a new post is published.</span></li>
       </ul>
     </section>
+
+    <style>
+  .rgh-shots .rgh-strip {
+    display: flex; gap: 14px; margin: 0; padding: 6px 2px 14px; list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .rgh-shots .rgh-strip:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 12px; }
+  .rgh-shots li { flex: 0 0 auto; width: min(230px, 62vw); scroll-snap-align: start; }
+  .rgh-shots figure { margin: 0; }
+  .rgh-shots img {
+    display: block; width: 100%; height: auto; border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, .35); background: #1a1415;
+  }
+  .rgh-shots figcaption { margin-top: 8px; font-size: .9rem; text-align: center; opacity: .8; }
+</style>
+<section id="screenshots" class="rgh-shots" aria-labelledby="screenshots-title">
+  <h2 id="screenshots-title">Screenshots</h2>
+  <ul class="rgh-strip" tabindex="0" aria-label="App screenshots, scroll sideways to see more">
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/01-home.webp" width="540" height="1200" loading="lazy"
+           alt="Home screen showing the latest post and recent messages">
+      <figcaption>Home</figcaption></figure></li>
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/02-posts.webp" width="540" height="1200" loading="lazy"
+           alt="Posts list with category filters, search and sorting">
+      <figcaption>Posts</figcaption></figure></li>
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/03-watch.webp" width="540" height="1200" loading="lazy"
+           alt="Watch tab listing video messages">
+      <figcaption>Watch</figcaption></figure></li>
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/04-listen.webp" width="540" height="1200" loading="lazy"
+           alt="Listen tab listing audio messages">
+      <figcaption>Listen</figcaption></figure></li>
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/05-settings.webp" width="540" height="1200" loading="lazy"
+           alt="Settings for theme, reading text size and new post alerts">
+      <figcaption>Settings</figcaption></figure></li>
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/06-more.webp" width="540" height="1200" loading="lazy"
+           alt="More menu with Live, Resources, Contact and links">
+      <figcaption>More</figcaption></figure></li>
+    <li><figure>
+      <img src="/assets/images/rosebank/screenshots/07-live.webp" width="540" height="1200" loading="lazy"
+           alt="Live screen explaining there is no broadcast right now">
+      <figcaption>Live</figcaption></figure></li>
+  </ul>
+</section>
 
     <section id="install" aria-labelledby="h-install">
       <h2 id="h-install">How to install</h2>
