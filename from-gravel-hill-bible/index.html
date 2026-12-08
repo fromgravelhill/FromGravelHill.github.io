@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Gravel Hill Bible: a free Bible app with notes, prayer list and verse of the day | From Gravel Hill Enterprises</title>
+  <meta name="description" content="From Gravel Hill Bible is a free Bible reader for Android, Windows, Linux and the web. King James Version included, notes and highlights, a prayer list, a daily verse, split view, hymns and optional Google Drive sync. No ads, no tracking.">
+  <link rel="canonical" href="https://fromgravelhill.ca/from-gravel-hill-bible/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="From Gravel Hill Enterprises">
+  <meta property="og:title" content="From Gravel Hill Bible">
+  <meta property="og:description" content="Read the Bible, keep notes and a prayer list, with a new verse every day. Free, with no ads and no tracking.">
+  <meta property="og:url" content="https://fromgravelhill.ca/from-gravel-hill-bible/">
+  <meta property="og:image" content="https://fromgravelhill.ca/assets/images/fgh-bible/og-1024x500.png">
+  <meta property="og:image:alt" content="From Gravel Hill Bible: read the Bible, keep notes, pray and study">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#233e5b">
+  <link rel="icon" href="/assets/images/fgh-bible/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/fgh-bible/icon-256.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "From Gravel Hill Bible",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Android, Windows, Linux, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+    "url": "https://fromgravelhill.ca/from-gravel-hill-bible/",
+    "image": "https://fromgravelhill.ca/assets/images/fgh-bible/icon-256.png",
+    "description": "A free Bible reader with notes, highlights, a prayer list, a verse of the day, split view, hymns and optional Google Drive sync.",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": { "@type": "Organization", "name": "From Gravel Hill Enterprises", "url": "https://fromgravelhill.ca/" }
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("fgh-theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* From Gravel Hill Bible product page
+       Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/ */
+    :root {
+      --navy: #233e5b;
+      --navy-deep: #182c42;
+      --gold: #f2b844;
+      --bg: #0e1724;
+      --bg-alt: #132034;
+      --surface: #182840;
+      --surface-2: #1e3150;
+      --fg: #eef2f7;
+      --muted: #a9b6c8;
+      --line: rgba(169, 182, 200, .16);
+      --accent: #f2b844;
+      --accent-fg: #1b1404;
+      --link: #f5c868;
+      --shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      --phone-bg: #101c2c;
+      --phone-card: #1b2b44;
+      --phone-fg: #e9eef5;
+      --phone-muted: #93a3b8;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f5f0;
+      --bg-alt: #eef1f5;
+      --surface: #ffffff;
+      --surface-2: #f3f5f9;
+      --fg: #15243a;
+      --muted: #4d5d73;
+      --line: rgba(35, 62, 91, .14);
+      --accent: #233e5b;
+      --accent-fg: #ffffff;
+      --link: #1d5a8f;
+      --shadow: 0 22px 50px rgba(21, 36, 58, .14);
+      --phone-bg: #fbfaf7;
+      --phone-card: #ffffff;
+      --phone-fg: #15243a;
+      --phone-muted: #5e6c80;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 17px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: #1b1404; padding: 8px 14px; border-radius: 8px; z-index: 50; }
+    .skip:focus { left: 12px; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* ---------- Header ---------- */
+    header.top {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(140%) blur(10px);
+      -webkit-backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; letter-spacing: -.01em; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); letter-spacing: .02em; line-height: 1.1; }
+    .brand span { line-height: 1.15; }
+    nav.links { display: flex; align-items: center; gap: 22px; font-size: .94rem; }
+    nav.links a { color: var(--muted); text-decoration: none; }
+    nav.links a:hover { color: var(--fg); }
+    nav.links .nav-cta {
+      color: var(--accent-fg); background: var(--accent); padding: .45rem .9rem; border-radius: 999px; font-weight: 600;
+    }
+    nav.links .nav-cta:hover { color: var(--accent-fg); filter: brightness(1.05); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .78rem 1.25rem; border-radius: 12px; font-weight: 650; font-size: .98rem;
+      text-decoration: none; border: 1.5px solid transparent; transition: transform .15s ease, filter .15s ease, background .15s ease;
+    }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn.primary { background: var(--gold); color: #1b1404; }
+    .btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn.ghost { border-color: var(--line); color: var(--fg); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+    .btn.ghost:hover { border-color: var(--gold); }
+    .btn .sub { display: block; font-size: .72rem; font-weight: 500; opacity: .8; line-height: 1.1; }
+    .btn .two { display: flex; flex-direction: column; line-height: 1.2; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(242, 184, 68, .14), transparent 60%),
+        radial-gradient(50rem 34rem at -10% 110%, rgba(84, 132, 190, .22), transparent 60%),
+        linear-gradient(180deg, var(--navy-deep), var(--navy));
+      color: #eef2f7;
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+    .hero h1 {
+      margin: 0 0 18px; font-family: var(--serif); font-weight: 700;
+      font-size: clamp(2.5rem, 5.6vw, 4.1rem); line-height: 1.04; letter-spacing: -.015em;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero .lead { margin: 0 0 30px; font-size: 1.16rem; color: #c9d4e3; max-width: 34em; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .btn.ghost { color: #eef2f7; border-color: rgba(238, 242, 247, .28); background: rgba(255, 255, 255, .05); }
+    .hero .btn.ghost:hover { border-color: var(--gold); }
+    .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: .92rem; color: #b9c6d8; }
+    .trust li { display: flex; align-items: center; gap: 7px; }
+    .trust svg { width: 16px; height: 16px; color: var(--gold); }
+
+    /* ---------- Phone mockups ---------- */
+    .phone {
+      position: relative; width: 300px; max-width: 100%; aspect-ratio: 9 / 19;
+      border-radius: 42px; padding: 11px; background: #0a0f17;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,.08) inset, 0 40px 80px rgba(0, 0, 0, .45);
+      margin-inline: auto;
+    }
+    .screen {
+      position: relative; height: 100%; border-radius: 32px; overflow: hidden;
+      background: var(--phone-bg); color: var(--phone-fg); font-size: 12px; line-height: 1.45;
+      display: flex; flex-direction: column;
+    }
+    .status { display: flex; justify-content: space-between; padding: 12px 22px 4px; font-size: 10.5px; font-weight: 600; opacity: .85; }
+    .appbar { padding: 8px 18px 10px; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .appbar .pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--phone-fg); }
+    .scr-body { flex: 1; padding: 0 14px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+    .scard { background: var(--phone-card); border-radius: 16px; padding: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 0 0 1px color-mix(in srgb, var(--phone-muted) 14%, transparent); }
+    .scard .kicker { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .scard .verse { font-family: var(--serif); font-size: 14.5px; line-height: 1.5; }
+    .scard .ref { margin-top: 8px; font-size: 11px; color: var(--phone-muted); font-weight: 600; }
+    .scard .row { display: flex; gap: 6px; margin-top: 10px; }
+    .chip { font-size: 10px; padding: 4px 9px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--phone-muted) 35%, transparent); color: var(--phone-muted); }
+    .greet { font-family: var(--serif); font-size: 19px; font-weight: 700; padding: 2px 4px 0; }
+    .mini { display: flex; justify-content: space-between; align-items: center; }
+    .mini b { font-size: 12.5px; }
+    .mini span { color: var(--phone-muted); font-size: 10.5px; }
+    .bar { height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--phone-muted) 20%, transparent); margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 62%; background: var(--gold); border-radius: 9px; }
+    .tabbar {
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 14px; gap: 2px;
+      border-top: 1px solid color-mix(in srgb, var(--phone-muted) 18%, transparent); background: var(--phone-card);
+      font-size: 9px; text-align: center; color: var(--phone-muted);
+    }
+    .tabbar div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .tabbar svg { width: 17px; height: 17px; }
+    .tabbar .on { color: var(--phone-fg); font-weight: 700; }
+    .tabbar .on svg { color: var(--gold); }
+
+    .reader-text { font-family: var(--serif); font-size: 13px; line-height: 1.7; padding: 0 6px; }
+    .reader-text h4 { font-family: var(--sans); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--phone-muted); margin: 4px 0 6px; }
+    .reader-text sup { font-family: var(--sans); font-size: 8.5px; color: var(--phone-muted); font-weight: 700; margin-right: 2px; }
+    .reader-text .hl { background: rgba(242, 184, 68, .32); border-radius: 3px; padding: 0 1px; }
+    .reader-text .hl2 { background: rgba(110, 180, 255, .28); border-radius: 3px; padding: 0 1px; }
+    .reader-text .red { color: #d9534f; }
+    html[data-theme="dark"] .reader-text .red, .hero .reader-text .red { color: #ff8a80; }
+    .reader-text .lord { font-variant: small-caps; font-weight: 700; }
+    .note-pop { margin: 4px 6px 0; border-left: 3px solid var(--gold); background: var(--phone-card); border-radius: 8px; padding: 8px 10px; font-size: 10.5px; }
+    .note-pop b { display: block; font-size: 10px; color: var(--phone-muted); margin-bottom: 2px; }
+
+    .pray-tabs { display: flex; gap: 6px; padding: 0 4px; }
+    .pray-tabs span { font-size: 10.5px; padding: 5px 11px; border-radius: 99px; background: var(--phone-card); color: var(--phone-muted); font-weight: 600; }
+    .pray-tabs span.on { background: var(--navy); color: #fff; }
+    html[data-theme="dark"] .pray-tabs span.on { background: var(--gold); color: #1b1404; }
+    .pitem { background: var(--phone-card); border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 0 0 1px color-mix(in srgb, var(--phone-muted) 14%, transparent); }
+    .pitem .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex: none; }
+    .pitem b { font-size: 12px; display: block; }
+    .pitem small { color: var(--phone-muted); font-size: 10px; }
+    .fab { align-self: flex-end; margin-top: auto; margin-bottom: 12px; background: var(--gold); color: #1b1404; font-weight: 700; font-size: 11px; padding: 9px 14px; border-radius: 14px; }
+
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .hero-visual .phone { transform: rotate(-2.5deg); }
+    .hero-visual .glow { position: absolute; inset: 10% 5%; background: radial-gradient(closest-side, rgba(242, 184, 68, .28), transparent); filter: blur(30px); z-index: 0; }
+    .hero-visual .phone { z-index: 1; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 96px 0; }
+    section.alt { background: var(--bg-alt); }
+    .head { max-width: 720px; margin: 0 0 48px; }
+    .head.center { margin-inline: auto; text-align: center; }
+    .head .eyebrow { color: var(--gold); }
+    html[data-theme="light"] .head .eyebrow { color: #a5730f; }
+    html[data-theme="light"] .head .eyebrow::before { background: #a5730f; }
+    .head.center .eyebrow::before { display: none; }
+    h2 {
+      margin: 0 0 14px; font-family: var(--serif); font-weight: 700;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing: -.01em;
+    }
+    .head p { margin: 0; color: var(--muted); font-size: 1.08rem; }
+
+    /* Strip of highlights */
+    .strip { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .strip ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+    .strip li { padding: 26px 20px; text-align: center; border-right: 1px solid var(--line); }
+    .strip li:last-child { border-right: 0; }
+    .strip b { display: block; font-family: var(--serif); font-size: 1.45rem; color: var(--fg); }
+    .strip span { color: var(--muted); font-size: .9rem; }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .feature:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--gold) 55%, transparent); box-shadow: var(--shadow); }
+    .ico {
+      width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 16px;
+      background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold);
+    }
+    html[data-theme="light"] .ico { background: #233e5b; color: #f2b844; }
+    .ico svg { width: 24px; height: 24px; }
+    .feature h3 { margin: 0 0 8px; font-size: 1.1rem; letter-spacing: -.005em; }
+    .feature p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+    /* Spotlights */
+    .spot { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .spot + .spot { margin-top: 110px; }
+    .spot.flip .spot-text { order: 2; }
+    .spot-text h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .spot-text .eyebrow { color: var(--gold); }
+    html[data-theme="light"] .spot-text .eyebrow { color: #a5730f; }
+    html[data-theme="light"] .spot-text .eyebrow::before { background: #a5730f; }
+    .spot-text > p { color: var(--muted); font-size: 1.06rem; margin: 0 0 22px; }
+    .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .ticks li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; }
+    .ticks svg { width: 20px; height: 20px; color: var(--gold); margin-top: 3px; }
+    html[data-theme="light"] .ticks svg { color: #a5730f; }
+    .ticks b { display: block; }
+    .ticks span { color: var(--muted); font-size: .96rem; }
+    .spot-visual { display: flex; justify-content: center; }
+
+    /* Split view mock (tablet) */
+    .tablet {
+      width: 100%; max-width: 520px; aspect-ratio: 4 / 3; border-radius: 28px; padding: 12px; background: #0a0f17;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,.08) inset, var(--shadow);
+    }
+    .tablet .screen { border-radius: 18px; }
+    .split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden; }
+    .pane { padding: 4px 12px 0; overflow: hidden; }
+    .pane + .pane { border-left: 1px solid color-mix(in srgb, var(--phone-muted) 22%, transparent); }
+    .pane-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12px; padding: 8px 2px 10px; }
+    .pane-head span { font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--gold) 22%, transparent); }
+    .pane .reader-text { font-size: 11.5px; padding: 0 2px; }
+
+    /* Platforms */
+    .platforms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .plat {
+      display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 26px;
+    }
+    .plat .ico { margin-bottom: 14px; }
+    .plat h3 { margin: 0 0 6px; font-size: 1.12rem; }
+    .plat p { margin: 0 0 20px; color: var(--muted); font-size: .95rem; flex: 1; }
+    .plat .btn { justify-content: center; width: 100%; }
+    .plat .soon { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    html[data-theme="light"] .plat .soon { color: #a5730f; }
+    html[data-theme="light"] .plat .btn.primary { background: var(--navy); color: #fff; }
+    .install-notes { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; }
+    .panel h3 { margin: 0 0 12px; font-size: 1.08rem; }
+    .panel ol { margin: 0; padding-left: 1.25rem; color: var(--muted); }
+    .panel ol li { margin-bottom: 8px; }
+    .panel p { margin: 0; color: var(--muted); }
+    code { background: var(--surface-2); padding: .1em .4em; border-radius: 6px; font-size: .9em; }
+
+    /* Privacy band */
+    .privacy-band {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy)); color: #eef2f7; border-radius: 28px;
+      padding: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+    }
+    .privacy-band h2 { color: #fff; }
+    .privacy-band p { color: #c9d4e3; margin: 0 0 18px; }
+    .privacy-band a { color: var(--gold); }
+    .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pgrid div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px; }
+    .pgrid b { display: block; font-size: 1.02rem; color: #fff; margin-bottom: 4px; }
+    .pgrid span { font-size: .9rem; color: #b9c6d8; }
+
+    /* Credits */
+    .credits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .credit { border-top: 3px solid var(--gold); background: var(--surface); border-radius: 0 0 18px 18px; padding: 24px 26px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    html[data-theme="light"] .credit { border-top-color: var(--navy); }
+    .credit h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .credit p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 18px 40px 18px 0; position: relative; font-weight: 650; font-size: 1.05rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+      border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s ease;
+    }
+    .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+    .faq details p { margin: 0 0 18px; color: var(--muted); }
+
+    /* Closing CTA */
+    .cta { text-align: center; padding: 96px 0; }
+    .cta .verse-big { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.4; max-width: 30em; margin: 0 auto 10px; }
+    .cta cite { display: block; font-style: normal; color: var(--muted); margin-bottom: 34px; font-weight: 600; }
+    .cta .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    html[data-theme="light"] .cta .btn.primary { background: var(--navy); color: #fff; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 40px 0 48px; color: var(--muted); font-size: .93rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    .foot-brand { display: flex; align-items: center; gap: 12px; }
+    .foot-brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .foot-brand b { color: var(--fg); display: block; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--fg); text-decoration: underline; }
+    .theme-bar { display: flex; align-items: center; gap: 10px; font-size: .88rem; }
+    .theme-switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .theme-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .theme-switch .slider { position: absolute; inset: 0; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); transition: background .2s ease; pointer-events: none; }
+    .theme-switch .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: var(--gold); transition: transform .2s ease; }
+    .theme-switch input:checked + .slider::before { transform: translateX(20px); }
+    .theme-switch input:focus-visible + .slider { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .copyright { width: 100%; padding-top: 22px; border-top: 1px solid var(--line); font-size: .86rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .platforms { grid-template-columns: repeat(2, 1fr); }
+      .privacy-band { grid-template-columns: 1fr; padding: 40px; }
+      .credits { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      nav.links a:not(.nav-cta) { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; padding-top: 52px; padding-bottom: 64px; gap: 44px; }
+      .hero-visual .phone { transform: none; width: 270px; }
+      .scard.opt { display: none; }
+      .spot, .spot.flip { grid-template-columns: 1fr; gap: 40px; }
+      .spot.flip .spot-text { order: 0; }
+      .strip ul { grid-template-columns: repeat(2, 1fr); }
+      .strip li:nth-child(2) { border-right: 0; }
+      .strip li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .install-notes { grid-template-columns: 1fr; }
+      section.block { padding: 72px 0; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 18px; }
+      .grid, .platforms, .pgrid { grid-template-columns: 1fr; }
+      .privacy-band { padding: 30px 22px; border-radius: 22px; }
+      .hero .actions .btn { flex: 1 1 100%; justify-content: center; }
+      .brand small { display: none; }
+      .pane .reader-text { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .feature, .btn, .theme-switch .slider::before { transition: none; }
+    }
+  </style>
+  <script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Reusable icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5M12 6.5C14 5 17 4.5 20.5 5v13c-3.5-.5-6.5 0-8.5 1.5M12 6.5v13"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></g></symbol>
+    <symbol id="i-pray" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c-1.3 1.6-2.2 4-2.2 6.6v4.4L6 18.4V21h6V10.1M12 3.5c1.3 1.6 2.2 4 2.2 6.6v4.4l3.8 3.9V21h-6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19.5 8.5a2.1 2.1 0 00-3-3L5 17v3zM14.5 7.5l2.9 2.9"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15M6 9h3.5M6 12h3.5M14.5 9H18M14.5 12H18"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 3.5l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 00-14.3-4.2L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0014.3 4.2L20 15.5M20 20v-4.5h-4.5"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 7V5h11v2M9.5 5v14M7.5 19h4M14 12v-1.5h7V12M17.5 10.5V19M16 19h3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.4 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.4-3.5-8.5s1.1-6 3.5-8.5z"/></g></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.5l1.6-2.8a.4.4 0 00-.7-.4l-1.6 2.8A9.8 9.8 0 0012 8.1c-1.8 0-3.4.4-4.9 1L5.5 6.3a.4.4 0 00-.7.4l1.6 2.8A9.2 9.2 0 002 16.5h20a9.2 9.2 0 00-4.4-7zM7.5 14a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.3l7.4-1v7.1H3V5.3zm8.3-1.2L21 2.7v8.7h-9.7V4.1zM3 12.4h7.4v7.2L3 18.6v-6.2zm8.3 0H21v8.9l-9.7-1.4v-7.5z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.3 1.8-3.3 4.2 0 1.5-.3 2.6-1.3 4C6 13 5 15 5.3 17.2M12 3c2.2 0 3.3 1.8 3.3 4.2 0 1.5.3 2.6 1.3 4 1.4 1.8 2.4 3.8 2.1 6"/><path d="M4.5 18.5c1.5-.8 3-.6 4 .8.8 1.2 2 1.7 3.5 1.7s2.7-.5 3.5-1.7c1-1.4 2.5-1.6 4-.8"/><circle cx="10.3" cy="7.6" r=".6" fill="currentColor"/><circle cx="13.7" cy="7.6" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 10.5L12 4l8 6.5V20h-5v-5.5H9V20H4z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></g></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <img src="/assets/images/fgh-bible/icon-64.png" width="34" height="34" alt="">
+        <span>From Gravel Hill Bible<small>by From Gravel Hill Enterprises</small></span>
+      </a>
+      <nav class="links" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#prayer">Prayer list</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="/">fromgravelhill.ca</a>
+        <a class="nav-cta" href="#download">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="top" aria-labelledby="h-hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Free Bible app</p>
+          <h1 id="h-hero">Read the Word.<br>Pray. <em>Study.</em></h1>
+          <p class="lead">From Gravel Hill Bible is a quiet, focused Bible reader for everyday reading and study. The King James Version is built in, with notes and highlights, a prayer list, a new verse every day, and hymns for the assembly.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Atrion/basic_bible/releases/latest">
+              <svg aria-hidden="true"><use href="#i-android"/></svg>
+              <span class="two">Download for Android<span class="sub">Free APK, no account needed</span></span>
+            </a>
+            <a class="btn ghost" href="#download">
+              <svg aria-hidden="true"><use href="#i-layers"/></svg>
+              All platforms
+            </a>
+          </div>
+          <ul class="trust">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No ads</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No tracking</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Works offline</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Open source</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="phone">
+            <div class="screen">
+              <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+              <div class="appbar"><span>Home</span><span class="pill">KJV</span></div>
+              <div class="scr-body">
+                <div class="greet">Good morning</div>
+                <div class="scard">
+                  <div class="kicker">Verse of the Day</div>
+                  <div class="verse">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</div>
+                  <div class="ref">John 3:16 &middot; KJV</div>
+                  <div class="row"><span class="chip">Read in context</span><span class="chip">Share</span></div>
+                </div>
+                <div class="scard">
+                  <div class="mini"><b>Continue reading</b><span>Romans 5</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="scard">
+                  <div class="mini"><b>Prayer list</b><span>4 praying</span></div>
+                </div>
+                <div class="scard opt">
+                  <div class="mini"><b>Hymn favourites</b><span>Believers Hymn Book</span></div>
+                </div>
+              </div>
+              <div class="tabbar">
+                <div class="on"><svg><use href="#i-home"/></svg>Home</div>
+                <div><svg><use href="#i-book"/></svg>Bible</div>
+                <div><svg><use href="#i-music"/></svg>Hymns</div>
+                <div><svg><use href="#i-gear"/></svg>Settings</div>
+                <div><svg><use href="#i-grid"/></svg>Extras</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= STRIP ======================= -->
+    <div class="strip">
+      <div class="wrap">
+        <ul>
+          <li><b>KJV built in</b><span>No download needed</span></li>
+          <li><b>365 verses</b><span>A new one every day</span></li>
+          <li><b>4 platforms</b><span>Android, Windows, Linux, web</span></li>
+          <li><b>$0</b><span>Free, with no in-app purchases</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ======================= FEATURES ======================= -->
+    <section class="block" id="features" aria-labelledby="h-features">
+      <div class="wrap">
+        <div class="head center">
+          <p class="eyebrow">Features</p>
+          <h2 id="h-features">Everything you need to read, study and pray</h2>
+          <p>Built for daily reading, Bible study and the life of a Gospel hall assembly, without clutter or distractions.</p>
+        </div>
+
+        <div class="grid">
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></div>
+            <h3>A reader that gets out of the way</h3>
+            <p>Read verse by verse, as a flowing document, or in one continuous scroll through the whole Bible. Section headings, footnotes, cross-references and the words of Jesus in red.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-sun"/></svg></div>
+            <h3>Verse of the Day</h3>
+            <p>A new verse every day of the year, chosen with Gospel hall assemblies in mind. It changes at your local midnight, and you can look back through previous days.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-pray"/></svg></div>
+            <h3>Prayer list</h3>
+            <p>Keep the people, events and requests you are praying for. Attach a verse, set reminders, and move answered prayers to their own list.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-pen"/></svg></div>
+            <h3>Notes and highlights</h3>
+            <p>Select verses to highlight them in colour or write a note. Link more verses to a note, add tags, and find everything again on the Notes screen.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-split"/></svg></div>
+            <h3>Split view</h3>
+            <p>Open a second passage or translation side by side on tablets, computers and phones turned sideways. Each side keeps its own place.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Search the Scriptures</h3>
+            <p>Search the whole Bible, one Testament, the current book or the current chapter. Jump to any passage with the quick reference picker and your recent history.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-music"/></svg></div>
+            <h3>Hymns</h3>
+            <p>The Believers Hymn Book and The New Believers Hymnbook, by permission of John Ritchie Ltd. Search by number, title, words or author, and star your favourites.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></div>
+            <h3>More translations</h3>
+            <p>Download other translations from inside the app, or import your own USFX, OSIS or Zefania files. Each translation shows its own rights notice.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-sync"/></svg></div>
+            <h3>Optional Google Drive sync</h3>
+            <p>Sign in only if you want to. Your notes, prayer list, settings and reading place travel between your devices through your own Google Drive.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-type"/></svg></div>
+            <h3>Read your way</h3>
+            <p>Eight themes from soft dark to pure white, adjustable text size and line spacing, your choice of reading font, and the divine name LORD shown in bold.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
+            <h3>Five languages</h3>
+            <p>Use the app in English, French, Spanish, German or Chinese. It follows your device language the first time you open it.</p>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-home"/></svg></div>
+            <h3>Home screen widget</h3>
+            <p>Put the Verse of the Day on your Android home screen. It updates by itself at midnight, even if you have not opened the app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SPOTLIGHTS ======================= -->
+    <section class="block alt" aria-label="A closer look">
+      <div class="wrap">
+
+        <div class="spot" id="prayer">
+          <div class="spot-text">
+            <p class="eyebrow">Prayer list</p>
+            <h2>Remember them in prayer</h2>
+            <p>Write down who and what you are praying for, so nothing slips your mind. When the Lord answers, mark it answered and keep a record of His faithfulness.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Add and remove with ease</b><span>Names, events and requests, with details if you want them. Swipe to remove.</span></div></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>A verse for each prayer</b><span>Attach a passage and open it straight from the prayer.</span></div></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Time to pray</b><span>Go through your list one prayer at a time, with reminders if you like.</span></div></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Answered prayers</b><span>Answered requests move to their own list with the date.</span></div></li>
+            </ul>
+          </div>
+          <div class="spot-visual" aria-hidden="true">
+            <div class="phone">
+              <div class="screen">
+                <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679;</span></div>
+                <div class="appbar"><span>Prayer List</span><span class="pill">Start</span></div>
+                <div class="scr-body">
+                  <div class="pray-tabs"><span class="on">Praying (4)</span><span>Answered (2)</span></div>
+                  <div class="pitem"><span class="dot"></span><div><b>Gospel meetings this week</b><small>That souls would be saved</small></div></div>
+                  <div class="pitem"><span class="dot"></span><div><b>Missionaries abroad</b><small>Philippians 4:19</small></div></div>
+                  <div class="pitem"><span class="dot"></span><div><b>Family</b><small>Health and safe travel</small></div></div>
+                  <div class="pitem"><span class="dot"></span><div><b>Sunday school</b><small>Teachers and children</small></div></div>
+                  <div class="fab">+ Add prayer</div>
+                </div>
+                <div class="tabbar">
+                  <div><svg><use href="#i-home"/></svg>Home</div>
+                  <div><svg><use href="#i-book"/></svg>Bible</div>
+                  <div><svg><use href="#i-music"/></svg>Hymns</div>
+                  <div><svg><use href="#i-gear"/></svg>Settings</div>
+                  <div class="on"><svg><use href="#i-grid"/></svg>Extras</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot flip" id="study">
+          <div class="spot-text">
+            <p class="eyebrow">Study</p>
+            <h2>Mark it, note it, compare it</h2>
+            <p>Highlight a verse that speaks to you, write down what you learned, and read two passages side by side when you want to compare Scripture with Scripture.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Highlights in several colours</b><span>On their own or joined to a note.</span></div></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Notes that link verses together</b><span>Filter by tag, translation or date to find them again.</span></div></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Split view with every feature</b><span>Highlights, notes and verse details work in both panes.</span></div></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Back up anytime</b><span>Export your notes to a file, or let Google Drive sync keep them safe.</span></div></li>
+            </ul>
+          </div>
+          <div class="spot-visual" aria-hidden="true">
+            <div class="tablet">
+              <div class="screen">
+                <div class="split">
+                  <div class="pane">
+                    <div class="pane-head">Romans 5 <span>KJV</span></div>
+                    <div class="reader-text">
+                      <h4>Justified by faith</h4>
+                      <sup>1</sup><span class="hl">Therefore being justified by faith, we have peace with God through our Lord Jesus Christ:</span>
+                      <sup>2</sup>By whom also we have access by faith into this grace wherein we stand, and rejoice in hope of the glory of God.
+                      <sup>8</sup><span class="hl2">But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.</span>
+                      <div class="note-pop"><b>My note &middot; Gospel</b>Peace with God is through Christ alone, not our works.</div>
+                    </div>
+                  </div>
+                  <div class="pane">
+                    <div class="pane-head">Luke 18 <span>KJV</span></div>
+                    <div class="reader-text">
+                      <sup>13</sup>And the publican, standing afar off, would not lift up so much as his eyes unto heaven, but smote upon his breast, saying, <span class="red">God be merciful to me a sinner.</span>
+                      <sup>14</sup><span class="red">I tell you, this man went down to his house justified rather than the other:</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================= DOWNLOAD ======================= -->
+    <section class="block" id="download" aria-labelledby="h-download">
+      <div class="wrap">
+        <div class="head center">
+          <p class="eyebrow">Get the app</p>
+          <h2 id="h-download">Free on your phone, computer and browser</h2>
+          <p>Every version is free. Pick the one that suits you, or use more than one and keep them in step with Google Drive sync.</p>
+        </div>
+
+        <div class="platforms">
+          <div class="plat">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-android"/></svg></div>
+            <h3>Android</h3>
+            <p>Phones and tablets, with the Verse of the Day home screen widget.</p>
+            <a class="btn primary" href="https://github.com/Atrion/basic_bible/releases/latest"><svg aria-hidden="true"><use href="#i-download"/></svg>Download APK</a>
+          </div>
+          <div class="plat">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-windows"/></svg></div>
+            <h3>Windows</h3>
+            <p>64-bit Windows. Unzip the folder and run the app inside it.</p>
+            <a class="btn ghost" href="https://github.com/Atrion/basic_bible/releases/latest"><svg aria-hidden="true"><use href="#i-download"/></svg>Download .zip</a>
+          </div>
+          <div class="plat">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-linux"/></svg></div>
+            <h3>Linux</h3>
+            <p>Desktop Linux builds are added to the release page when available.</p>
+            <a class="btn ghost" href="https://github.com/Atrion/basic_bible/releases/latest"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+          </div>
+          <div class="plat">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
+            <h3>Web</h3>
+            <p>Read in any modern browser with nothing to install.</p>
+            <a class="btn ghost" href="https://atrion.github.io/basic_bible/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Open in browser</a>
+          </div>
+        </div>
+
+        <div class="install-notes">
+          <div class="panel">
+            <h3>Installing on Android</h3>
+            <ol>
+              <li>On your phone, open the <a href="https://github.com/Atrion/basic_bible/releases/latest">latest release</a>.</li>
+              <li>Under <strong>Assets</strong>, tap the file ending in <code>.apk</code>.</li>
+              <li>Open the downloaded file. If Android asks, allow installs from your browser.</li>
+              <li>To update later, install the new APK over the old one. Your notes and prayer list stay.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <h3>Google Play and safe downloads</h3>
+            <p style="margin-bottom:12px"><span class="sr-only">Status: </span><strong>Coming soon to Google Play.</strong> Until then, the APK above is the official Android version.</p>
+            <p>Each release lists a SHA-256 checksum. Compare it with your download using the <a href="/checksum/">checksum tool</a> (your file never leaves your device), or read <a href="/checksums/">how to verify downloads</a>. If the values differ, do not install the file.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PRIVACY ======================= -->
+    <section class="block alt" id="privacy" aria-labelledby="h-privacy">
+      <div class="wrap">
+        <div class="privacy-band">
+          <div>
+            <p class="eyebrow">Privacy</p>
+            <h2 id="h-privacy">Your Bible reading is your own</h2>
+            <p>There is no account with us, no advertising and no analytics in the app. Your notes, highlights and prayer list stay on your device.</p>
+            <p>If you choose to sign in with Google, the app copies them to a hidden app folder in <em>your own</em> Google Drive so your devices stay together. The app can only see that folder, never your other files, and we cannot see it at all.</p>
+            <p><a href="/from-gravel-hill-bible/privacy/">Read the full privacy policy</a> &middot; <a href="/from-gravel-hill-bible/terms/">Terms of use</a></p>
+          </div>
+          <div class="pgrid">
+            <div><b>No ads</b><span>Nothing to sell, nothing to click.</span></div>
+            <div><b>No tracking</b><span>No analytics or usage data collected.</span></div>
+            <div><b>No account</b><span>Everything works without signing in.</span></div>
+            <div><b>Few permissions</b><span>Internet, plus notifications for downloads and reminders.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CREDITS ======================= -->
+    <section class="block" id="credits" aria-labelledby="h-credits">
+      <div class="wrap">
+        <div class="head center">
+          <p class="eyebrow">With thanks</p>
+          <h2 id="h-credits">Built on good foundations</h2>
+          <p>From Gravel Hill Bible would not exist without the work and generosity of others.</p>
+        </div>
+        <div class="credits">
+          <div class="credit">
+            <h3>Basic Bible by PopGTN</h3>
+            <p>This app is built on <a href="https://github.com/PopGTN/basic_bible" rel="noopener">Basic Bible</a>, created by Joshua Mckenna (<a href="https://github.com/PopGTN" rel="noopener">PopGTN</a>) and shared openly under the Apache License 2.0. The reader, notes and highlights, translation downloads, split view, search and Bible parser are his work, and he inspired the direction this app has taken. Thank you.</p>
+          </div>
+          <div class="credit">
+            <h3>John Ritchie Ltd</h3>
+            <p>The Believers Hymn Book and The New Believers Hymnbook are included by permission of John Ritchie Ltd. Their copyright lines appear on every hymn you copy, share or print.</p>
+          </div>
+          <div class="credit">
+            <h3>The King James Version</h3>
+            <p>The KJV text included in the app is in the public domain. Other translations you download each show their own copyright and licence notice at the end of every chapter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="block alt" id="faq" aria-labelledby="h-faq">
+      <div class="wrap">
+        <div class="head center">
+          <p class="eyebrow">Questions</p>
+          <h2 id="h-faq">Frequently asked</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is it really free?</summary>
+            <p>Yes. There is no price, no subscription, no in-app purchases and no ads. The app is a ministry project of From Gravel Hill Enterprises.</p>
+          </details>
+          <details>
+            <summary>Do I need an internet connection?</summary>
+            <p>No. The King James Version is built into the app, so you can read, search, take notes and use your prayer list offline. You only need a connection to download other translations or to sync with Google Drive.</p>
+          </details>
+          <details>
+            <summary>Do I have to sign in?</summary>
+            <p>No. Every feature works without an account. Signing in with Google is optional and only turns on sync between your devices. Sync is available in the phone and computer apps, not in the browser version.</p>
+          </details>
+          <details>
+            <summary>When does the Verse of the Day change?</summary>
+            <p>At midnight where you live. There is a verse for every day of the year, chosen with Gospel hall assemblies in mind, and you can look back at previous days or pick a date.</p>
+          </details>
+          <details>
+            <summary>Can I move my notes to a new phone?</summary>
+            <p>Yes. Either sign in with Google on both phones and let sync bring everything across, or export your notes to a backup file in Settings and import it on the new phone.</p>
+          </details>
+          <details>
+            <summary>Why is it not on Google Play yet?</summary>
+            <p>It is on its way. Google requires a testing period before new apps can be published. Until then, the APK from the official release page is the same app, and each release lists a checksum so you can check your download.</p>
+          </details>
+          <details>
+            <summary>Is the source code available?</summary>
+            <p>Yes. The app is open source under the Apache License 2.0. You can read the code and every release on <a href="https://github.com/Atrion/basic_bible" rel="noopener">GitHub</a>.</p>
+          </details>
+          <details>
+            <summary>How do I report a problem or suggest something?</summary>
+            <p>Email <a href="mailto:info@fromgravelhill.ca">info@fromgravelhill.ca</a> with what happened, what device you use, and the app version (Settings, About &amp; Help).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="cta" aria-labelledby="h-cta">
+      <div class="wrap">
+        <h2 id="h-cta" class="sr-only">Get From Gravel Hill Bible</h2>
+        <p class="verse-big">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo;</p>
+        <cite>Psalm 119:105 (KJV)</cite>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Atrion/basic_bible/releases/latest"><svg aria-hidden="true"><use href="#i-android"/></svg>Download for Android</a>
+          <a class="btn ghost" href="https://atrion.github.io/basic_bible/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Open in browser</a>
+          <a class="btn ghost" href="https://github.com/Atrion/basic_bible" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>Source code</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-brand">
+        <img src="/assets/images/fgh-bible/icon-64.png" width="40" height="40" alt="">
+        <div><b>From Gravel Hill Bible</b>Built and maintained by <a href="https://fromgravelhill.ca/">From Gravel Hill Enterprises</a></div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/#gospel">Gospel resources</a>
+        <a href="/from-gravel-hill-bible/privacy/">Privacy</a>
+        <a href="/from-gravel-hill-bible/terms/">Terms</a>
+        <a href="mailto:info@fromgravelhill.ca">Contact</a>
+      </nav>
+      <div class="theme-bar" aria-label="Theme switcher">
+        <span>Light</span>
+        <label class="theme-switch">
+          <span class="sr-only">Toggle light and dark theme</span>
+          <input id="theme-toggle" type="checkbox">
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+        <span>Dark</span>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> From Gravel Hill Enterprises &middot; <a href="https://fromgravelhill.ca/">fromgravelhill.ca</a>. App source code under the Apache License 2.0. Hymn texts &copy; their publishers, used by permission.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      var toggle = document.getElementById("theme-toggle");
+      var root = document.documentElement;
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+      function apply(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.checked = theme === "dark";
+      }
+      apply(current());
+      toggle.addEventListener("change", function () {
+        var theme = toggle.checked ? "dark" : "light";
+        try { localStorage.setItem("fgh-theme", theme); } catch (e) {}
+        apply(theme);
+      });
+      mq.addEventListener && mq.addEventListener("change", function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem("fgh-theme"); } catch (err) {}
+        if (!saved) apply(e.matches ? "dark" : "light");
+      });
+    })();
+  </script>
+</body>
+</html>
